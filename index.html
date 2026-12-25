@@ -15,8 +15,8 @@ svg{display:block;width:100%}svg text{font:600 13px Hind,system-ui,sans-serif;pa
 button{font:600 16px Hind,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2b1640;color:#fff;cursor:pointer}
 :root[data-theme=dark] .ls button{background:var(--mango);color:#2b1640}
 :focus-visible{outline:3px solid var(--mk);outline-offset:2px}
-input[type=range]{flex:1;height:44px;accent-color:var(--mk);margin:0}
-.ctl{display:flex;gap:14px;align-items:center;margin-top:8px}
+input[type=range]{flex:1 1 110px;height:44px;accent-color:var(--mk);margin:0}
+.ctl button{flex:none;white-space:nowrap}.ctl .sq{padding:0;width:52px}.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .sc{background:var(--soft);--cb:var(--soft);border-radius:18px;margin-bottom:12px;max-height:180px}.sc text{font-size:14px}
 .cap{min-height:3.1em;margin-top:10px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -24,9 +24,9 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mk);margin:0}
 <style>
 .hero{--cb:#ffc22e;--bg:#ffc22e;--ink:#2b1640;--up:#006b48;--dn:#b8251a;--mk:#1440b8;--line:#d99a00;background:#ffc22e;color:#2b1640}
 .hero h1{font-size:clamp(36px,6vw,52px);font-weight:800}.hero .in>p{max-width:60ch;margin:10px 0 18px}
-nav{background:#2b1640}nav div{display:flex;gap:4px;overflow-x:auto;max-width:1180px;margin:auto;padding:6px max(5vw,16px)}
+nav{background:#2b1640;position:sticky;top:0;z-index:5}nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:auto;padding:6px max(5vw,16px)}
 nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;font-weight:600}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+@media(min-width:900px){nav div{justify-content:space-between;gap:0}nav a{padding:10px 6px;font-size:clamp(14px,1.3vw,16px)}}
 </style>
 <header class="band hero"><div class="in">
 <h1>How to read a live market</h1>
@@ -39,7 +39,10 @@ nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;font-weight:60
 .ls{border-bottom:1px solid var(--line)}.ls h3{font-size:clamp(25px,3.4vw,34px);margin-bottom:12px}
 .g{display:grid;gap:22px clamp(24px,4vw,56px)}@media(min-width:900px){.g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
 .story{background:var(--soft);border-radius:18px;padding:14px 18px;margin-bottom:16px}
-.ch{--cb:var(--bg)}dl{margin:0;display:grid;gap:12px}dt{font:700 19px/1.2 "Baloo 2",sans-serif;color:var(--mk)}dd{margin:0}
+.ch{--cb:var(--bg)}
+/* phone held sideways: story and controls on the left, chart on the right */
+@media(min-width:600px) and (max-height:500px){nav{position:static}html{scroll-padding-top:8px}.g{grid-template-columns:minmax(0,1fr)}.ls .ch{display:grid;grid-template:"s c" auto "t c" auto "b c" auto/2fr 3fr;align-content:start;align-items:start;column-gap:20px}.sc{grid-area:s;aspect-ratio:10/3}.mn{grid-area:c;overflow:visible}.cap{grid-area:t}.ls .ctl{grid-area:b;align-self:start}}
+dl{margin:0;display:grid;gap:12px}dt{font:700 19px/1.2 "Baloo 2",sans-serif;color:var(--mk)}dd{margin:0}
 dl ul{margin:0;padding-left:20px}
 .end{background:#2b1640;color:#fff}.end h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}.end li{margin-bottom:8px;max-width:65ch}.end p{max-width:65ch;margin-top:14px}
 </style>
@@ -209,7 +212,7 @@ const L=[
 'When price moves quickly you already know what you want. Fewer surprises, fewer rushed trades.',
 ['Write two plans: “if it goes up” and “if it goes down”.','Note event times such as RBI policy or results.','Keep it to one page.'],
 '“1H is up. If price sweeps PDL and turns, I buy. If it closes under PDL and stays, no buying today.”','Deciding the direction so firmly that you ignore what the open is showing.',
-{steps:[['8:45','Global markets, news, today’s events'],['8:55','Mark PDH, PDL and 1H trend'],['9:00','Pre-open: note the gap'],['9:05','Largest OI strikes and VIX'],['9:10','Write both plans and the loss limit'],['9:15','Market opens: watch'],['9:30','Opening range is ready']],n:7,c:[[0,'Start early and calmly.'],[7,'By 9:30 you have a map, not a guess.']]}],
+{steps:[['8:45','World markets, today’s news'],['8:55','Mark PDH, PDL and 1H trend'],['9:00','Pre-open: note the gap'],['9:05','Largest OI strikes and VIX'],['9:10','Write both plans and the loss limit'],['9:15','Market opens: watch'],['9:30','Opening range is ready']],n:7,c:[[0,'Start early and calmly.'],[7,'By 9:30 you have a map, not a guess.']]}],
 [6,'One complete setup with fixed rules','A recipe works because you add the same things in the same order. Skip the sugar and it is a different dish.',
 'A setup is a full recipe: trend, place, trigger, entry, stop, target and size. This one is sweep, CHoCH, FVG.',
 'Fixed rules can be tested, coded and improved. Feelings cannot.',
@@ -312,9 +315,9 @@ function panel(s,w,h,p){
   if(a.m!=null)o+=`<circle cx="${X(a.m)}" cy="${Y(a.y)}" r="5" fill="${c}"/><circle cx="${X(a.m)}" cy="${Y(a.y)}" r="${5+u*16}" fill="none" stroke="${c}" stroke-width="3" opacity="${u}"/>`+T(X(a.m),Y(a.y)+(a.dn?20:-10),a.t,c,'middle',w);
   if(a.x)o+=s.pad?`<line x1="${X(0)}" x2="${X(0)+bw/2+10}" y1="${Y(a.x[1])}" y2="${Y(a.x[1])}" stroke="${M}" stroke-width="2"/>`+T(X(0)+bw/2+14,Y(a.x[1])+5,a.x[2]+' '+fmt(a.x[1]),I):T(X(a.x[0]),Y(a.x[1])+18,a.x[2],I,'middle',w);o+='</g>'}
  return o+now}
-function render(s,w,p){let h,o='';
- if(s.k){h=Math.max(300,Math.min(420,w*.68));o=panel(s,w,h,p)}
- else if(s.multi){const m=s.multi,q=m.length,co=q==4?2:w<460?1:q,g=20,pw=(w-g*(co-1))/co,ph=q==4?210:q==3&&co==3?270:co==1?(q==3?190:240):310;h=Math.ceil(q/co)*(ph+12);
+function render(s,w,p){let h,o='';const vh=document.documentElement.clientHeight,short=vh<=500&&innerWidth>=600; // fit the lesson on one screen
+ if(s.k){h=short?Math.max(230,vh-80):Math.max(300,Math.min(420,w*.68));o=panel(s,w,h,p)}
+ else if(s.multi){const m=s.multi,q=m.length,co=short?q:q==4?2:w<460?1:q,g=20,pw=(w-g*(co-1))/co,ph=short?Math.max(230,vh-80):q==4?210:q==3&&co==3?270:co==1?Math.max(150,Math.min(q==3?190:240,(vh-300)/q)):310;h=Math.ceil(q/co)*(ph+12);
   m.forEach((x,i)=>{o+=`<g transform="translate(${i%co*(pw+g)} ${Math.floor(i/co)*(ph+12)})">${panel(x,pw,ph,x.k.length==1?Math.min(1,p/5):Math.min(x.k.length,p))}</g>`})}
  else if(s.walls){const r=46;h=r*5+34;const mid=w/2;o+=T(mid-34,16,'Put OI: floor',U,'end')+T(mid+34,16,'Call OI: roof',D);
   s.walls.forEach(([k,a,b],i)=>{const f=Math.max(0,Math.min(1,p-i)),y=30+i*r,W=(mid-66)/100;o+=T(mid,y+22,k.toLocaleString('en-IN'),I,'middle')+`<rect x="${mid-32-a*W*f}" y="${y}" width="${a*W*f}" height="32" rx="4" fill="${U}"/><rect x="${mid+32}" y="${y}" width="${b*W*f}" height="32" rx="4" fill="${D}"/>`;if(f==1)o+=T(mid-38-a*W,y+22,''+a,I,'end')+T(mid+38+b*W,y+22,''+b,I)})}
@@ -323,14 +326,23 @@ function render(s,w,p){let h,o='';
  return[h,o]}
 const N=s=>s.n||(s.k?s.k.length:Math.max(...s.multi.map(m=>m.k.length)));
 let calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const box=(id,name,sc)=>`<div class="ch" id="${id}">${sc?'<svg class="sc" viewBox="0 0 400 120" aria-hidden="true"></svg>':''}<svg class="mn" role="img" aria-label="Animated chart: ${name}"></svg><p class="cap"></p><div class="ctl"><button id="${id}-b">Play</button><input type="range" id="${id}-r" min="0" step="0.05" aria-label="Move through the chart: ${name}"></div></div>`;
+// speed and sound are shared by every chart; sounds are generated, so there are no audio files
+let speed=1,sound=true,ac,lastDing=0;try{sound=localStorage.getItem('sound')!='off'}catch{}
+const beep=(f,len=.12,vol=.07,type='sine',wait=0)=>{if(!sound||ac?.state!='running')return;const t=ac.currentTime+wait,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)};
+const ding=c=>{const t=performance.now();if(t-lastDing<80)return;lastDing=t;const[a,b]=c==U?[659,880]:c==D?[392,294]:[784,784];beep(a,.18,.09,'triangle');beep(b,.3,.09,'triangle',.11)}; // green label: rising, red: falling, blue: level
+const tone=(s,i)=>{if(!s.k)return beep(520,.06,.05);const v=s.k.map(k=>k.c),lo=Math.min(...v);beep(260*2**((v[i]-lo)/(Math.max(...v)-lo)*1.5),.14)}; // higher price, higher note
+const wake=()=>{if(!sound)return;try{ac??=new AudioContext();if(ac.state!='running')ac.resume()}catch{}}; // browsers allow sound only after a click or key press
+addEventListener('click',wake,true);addEventListener('keydown',wake,true);
+const sync=()=>{document.querySelectorAll('.spd').forEach(b=>{b.textContent=speed+'×';b.setAttribute('aria-label',`Speed ${speed} times. Press to change`)});document.querySelectorAll('.snd').forEach(b=>{b.textContent=sound?'🔊':'🔇';b.setAttribute('aria-pressed',sound)})};
+document.addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b)return;if(b.matches('.spd'))speed={1:1.5,1.5:2,2:.5,.5:1}[speed];else{sound=!sound;try{localStorage.setItem('sound',sound?'on':'off')}catch{}wake();ding()}sync()});
+const box=(id,name,sc)=>`<div class="ch" id="${id}">${sc?'<svg class="sc" viewBox="0 0 400 120" aria-hidden="true"></svg>':''}<svg class="mn" role="img" aria-label="Animated chart: ${name}"></svg><p class="cap"></p><div class="ctl"><button id="${id}-b">Play</button><button class="sq spd" title="Speed"></button><button class="sq snd" title="Sound" aria-label="Sound"></button><input type="range" id="${id}-r" min="0" step="0.05" aria-label="Move through the chart: ${name}"></div></div>`;
 function mount(id,s,scene){const el=document.getElementById(id),born=new Map(),se=el.querySelector('.sc'),sv=el.querySelector('.mn'),cp=el.querySelector('.cap'),b=el.querySelector('button'),r=el.querySelector('input'),n=N(s);let p=n,played=0,on=0,last=0,hold=0,cur=-1,done=0;r.max=n;
  const cap=()=>{let j=0;s.c.forEach((c,i)=>{if(p>=c[0])j=i});return j};
- const draw=()=>{const w=el.clientWidth;if(!w)return;Q=p;ON=on;NOW=ON?performance.now():0;
-  AGE=a=>{if(!ON){born.set(a,-1e9);return[1,0]}if(!born.has(a))born.set(a,NOW);const t=NOW-born.get(a);return[Math.min(1,t/500),t<2400?(1-t/2400)*(.5+.5*Math.sin(t/130)):0]};
+ const draw=()=>{const w=sv.clientWidth;if(!w)return;Q=p;ON=on;NOW=ON?performance.now():0;
+  AGE=a=>{if(!ON){born.set(a,-1e9);return[1,0]}if(!born.has(a)){born.set(a,NOW);ding(a.c)}const t=NOW-born.get(a);return[Math.min(1,t/500),t<2400?(1-t/2400)*(.5+.5*Math.sin(t/130)):0]};
   if(se)se.innerHTML=scene(s);const[h,o]=render(s,w,p);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.style.height=h+'px';sv.innerHTML=o;const j=cap();if(j!=cur){cur=j;cp.textContent=s.c[j][1];if(ON)cp.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],350)}r.value=p};
  const stop=()=>{on=0;draw();b.textContent=p>=n&&played?'Play again':'Play'};
- const tick=t=>{if(!on)return;const d=Math.min(60,t-last);last=t;if(hold>0){hold-=d;draw();if(hold<=0&&p>=n)return stop()}else{const was=cap();p=Math.min(n,p+d/(s.k||s.multi?600:1100));const j=cap();if(j!=was){p=Math.max(s.c[j][0],p);hold=s.c[j][2]||1500}if(p>=n)hold=Math.max(hold,1200);draw()}requestAnimationFrame(tick)};
+ const tick=t=>{if(!on)return;const d=Math.min(60,t-last)*speed;last=t;if(hold>0){hold-=d;draw();if(hold<=0&&p>=n)return stop()}else{const was=cap(),i=Math.floor(p);p=Math.min(n,p+d/(s.k||s.multi?600:1100));const j=cap();if(j!=was){p=Math.max(s.c[j][0],p);hold=s.c[j][2]||1500}if(Math.floor(p)>i)tone(s,Math.floor(p)-1);if(p>=n){hold=Math.max(hold,1200);[523,659,784].forEach((f,i)=>beep(f,.35,.06,'triangle',.35+i*.12))}draw()}requestAnimationFrame(tick)};
  const go=()=>{if(p>=n){p=0;born.clear()}played=on=1;hold=600;last=performance.now();b.textContent='Pause';draw();requestAnimationFrame(tick)};
  b.onclick=()=>{done=1;calm=false;document.getElementById('calm')?.remove();on?stop():go()};r.oninput=()=>{done=1;on=0;p=+r.value;born.clear();stop()};
  const ro=new ResizeObserver(draw);ro.observe(el);stop();
@@ -338,6 +350,6 @@ function mount(id,s,scene){const el=document.getElementById(id),born=new Map(),s
 document.getElementById('hero').innerHTML=(calm?'<p id="calm"><b>Animations are switched off on your device. Press Play once, and every lesson will move as you scroll.</b></p>':'')+box('c0','one complete trade');
 document.getElementById('nav').innerHTML=S.map((s,i)=>`<a href="#stage-${i+1}">${s[0]}</a>`).join('');
 document.getElementById('main').innerHTML=S.map((s,i)=>`<section id="stage-${i+1}"><div class="band st"><div class="in"><h2>Stage ${i+1}: ${s[0]}</h2><p>${s[1]}</p></div></div>`+L.map((l,j)=>l[0]!=i?'':`<article class="band ls" id="lesson-${j+1}"><div class="in"><h3>${j+1}. ${l[1]}</h3><p class="story">${l[2]}</p><div class="g">${box('c'+(j+1),l[1],1)}<dl><div><dt>What it is</dt><dd>${l[3]}</dd></div><div><dt>What impact it makes</dt><dd>${l[4]}</dd></div><div><dt>How to use it</dt><dd><ul>${l[5].map(x=>`<li>${x}</li>`).join('')}</ul></dd></div><div><dt>Example</dt><dd>${l[6]}</dd></div><div><dt>Common mistake</dt><dd>${l[7]}</dd></div></dl></div></div></article>`).join('')+'</section>').join('');
-mount('c0',FULL);L.forEach((l,j)=>mount('c'+(j+1),l[8],SC[j]));
+sync();mount('c0',FULL);L.forEach((l,j)=>mount('c'+(j+1),l[8],SC[j]));
 }
 </script></body></html>
