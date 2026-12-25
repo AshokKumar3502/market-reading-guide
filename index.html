@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market reading guide</title>
+<meta name="description" content="An illustrated beginner's course on reading a live market, in 29 short lessons with animated candlestick charts. Covers trend, BOS, CHoCH, liquidity, order blocks, FVG, volume, VWAP, open interest and risk, each with a child-friendly story, impact, use and example. Mango yellow and deep purple look. Also: price action tutorial, smart money concepts guide.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0f29);--ink:light-dark(#2b1640,#f5edff);--soft:light-dark(#fff4d3,#2c1b40);--dim:light-dark(#66567a,#c0b0d3);--up:light-dark(#00845a,#35cf96);--dn:light-dark(#d5382a,#ff7a6b);--mk:light-dark(#1b55e2,#8fb2ff);--line:light-dark(#e3d9ec,#46325e);--mango:#ffc22e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+svg{display:block;width:100%}svg text{font:600 13px Hind,system-ui,sans-serif;paint-order:stroke;stroke:var(--cb);stroke-width:4px;stroke-linejoin:round}
+button{font:600 16px Hind,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#2b1640;color:#fff;cursor:pointer}
+:root[data-theme=dark] .ls button{background:var(--mango);color:#2b1640}
+:focus-visible{outline:3px solid var(--mk);outline-offset:2px}
+input[type=range]{flex:1;height:44px;accent-color:var(--mk);margin:0}
+.ctl{display:flex;gap:14px;align-items:center;margin-top:8px}
+.cap{min-height:3.1em;margin-top:10px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{--cb:#ffc22e;--bg:#ffc22e;--ink:#2b1640;--up:#006b48;--dn:#b8251a;--mk:#1440b8;--line:#d99a00;background:#ffc22e;color:#2b1640}
+.hero h1{font-size:clamp(36px,6vw,52px);font-weight:800}.hero .in>p{max-width:60ch;margin:10px 0 18px}
+nav{background:#2b1640}nav div{display:flex;gap:4px;overflow-x:auto;max-width:1180px;margin:auto;padding:6px max(5vw,16px)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;font-weight:600}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+</style>
+<header class="band hero"><div class="in">
+<h1>How to read a live market</h1>
+<p>Think of the market as a mango bazaar. Buyers and sellers argue over the price all day, and the chart is the diary of that argument. Here is where 29 small lessons will take you: one full trade, step by step.</p>
+<div id="hero"></div>
+</div></header>
+<nav aria-label="Stages"><div id="nav"></div></nav>
+<style>
+.st{background:var(--mango);color:#2b1640;padding-block:26px}.st h2{font-size:clamp(28px,4vw,40px)}.st p{max-width:65ch}
+.ls{border-bottom:1px solid var(--line)}.ls h3{font-size:clamp(25px,3.4vw,34px);margin-bottom:12px}
+.g{display:grid;gap:22px clamp(24px,4vw,56px)}@media(min-width:900px){.g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.story{background:var(--soft);border-radius:18px;padding:14px 18px;margin-bottom:16px}
+.ch{--cb:var(--bg)}dl{margin:0;display:grid;gap:12px}dt{font:700 19px/1.2 "Baloo 2",sans-serif;color:var(--mk)}dd{margin:0}
+dl ul{margin:0;padding-left:20px}
+.end{background:#2b1640;color:#fff}.end h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}.end li{margin-bottom:8px;max-width:65ch}.end p{max-width:65ch;margin-top:14px}
+</style>
+<main id="main"></main>
+<footer class="band end"><div class="in"><h2>Five questions before any trade</h2>
+<ol><li>Is the market trending or moving sideways?</li><li>Which stops were just taken, and which are next?</li><li>Is price above or below VWAP, and is it expensive or cheap in its range?</li><li>Do volume and open interest support the move?</li><li>Where exactly am I wrong?</li></ol>
+<p>If one answer is missing, wait. Every price and chart here is made up for teaching. These patterns are ways to read price, not promises: they fail often, and different traders draw them differently. Futures and options can lose money very fast, so test your own rules first. This is education, not investment advice.</p></div></footer>
+<script>
+{
+const K=(o,s)=>s.split(' ').map(t=>{const c=+t.match(/^\d+/)[0],h=t.match(/\^(\d+)/),l=t.match(/_(\d+)/);const k={o,c,h:h?+h[1]:Math.max(o,c)+2,l:l?+l[1]:Math.min(o,c)-2};o=c;return k});
+const U='var(--up)',D='var(--dn)',M='var(--mk)',I='var(--ink)';
+const FULL={k:K(64,'54 46 52 44 34 36_22 42 60 66_52 62 50_47 64 78 92 104 113'),a:[
+ {l:30,a:0,b:6,at:0,t:'Yesterday’s low',p:1,u:1},{l:112,a:0,at:0,t:'Yesterday’s high',p:1,c:U},
+ {m:5,y:22,at:6,t:'1. Sweep',c:D,dn:1},{l:54,a:2,b:7,at:8,t:'2. CHoCH'},
+ {z:[6,15,44,52],at:9,t:'3. FVG',r:1},{m:10,y:47,at:11,t:'4. Buy',dn:1,c:U},{l:20,a:8,at:11,t:'Stop',p:1,c:D,r:1,u:1},{m:15,y:115,at:16,t:'5. Target',c:U}],
+ c:[[0,'Price is falling towards yesterday’s low.'],[6,'It dips under the low, triggers the stops waiting there, and climbs back.'],[8,'It closes above the last lower high. Sellers are losing control.'],[9,'The jump was so fast that it left a gap.'],[11,'Price comes back to the gap. Buy near 25,050 with the stop at 25,020.'],[16,'It reaches yesterday’s high. Risk 30 points, reward 62 points.']]};
+const S=[
+['Read the chart','Before guessing where price goes, learn to see what it is doing now.'],
+['Find where price may go','Price travels between places where many orders are waiting.'],
+['Find the entry zone','Now find the small area where joining the move makes sense.'],
+['Confirm with volume','Volume tells you how many people really took part.'],
+['Confirm with F&O data','Futures and options show which side traders are betting on.'],
+['Manage risk','This stage keeps you in the game when you are wrong, and you will be wrong often.'],
+['Put it together','Turn 23 ideas into one routine that you can repeat and test.']];
+const P=(t,k,a=[],x={})=>({t,k,a,...x});
+const L=[
+[0,'Candles and swing points','Every five minutes, a shopkeeper writes down four mango prices: the first, the highest, the lowest and the last. That note is one candle.',
+'The thick body runs from open to close. The thin wicks show how far price went and came back. Green closed higher, red closed lower. A swing high is a hilltop with lower candles on both sides. A swing low is a valley.',
+'Swings are the skeleton of the chart. Trend, BOS, liquidity and stops are all measured from them.',
+['Wait for the candle to close before reading it.','Mark a swing only after 2 or 3 candles have moved away from it.','A long wick means price was pushed back from there.'],
+'A candle opens at 25,030, touches 25,085, dips to 25,015 and closes at 25,070. The green body is 40 points tall.','Marking a “top” while price is still rising. It is only a top after price turns.',
+{multi:[P('One candle',[{o:30,c:70,h:85,l:15}],[{x:[0,85,'High'],at:1},{x:[0,70,'Close'],at:1},{x:[0,30,'Open'],at:1},{x:[0,15,'Low'],at:1}],{pad:1}),P('Many candles',K(20,'30 42 55 66 58 48 40 50 64 78 70 60 54'),[{m:3,y:68,at:6,t:'Swing high'},{m:6,y:38,at:9,t:'Swing low',dn:1},{m:9,y:80,at:12,t:'Swing high'}])],c:[[0,'Watch hills and valleys form.'],[6,'Price has moved away, so the first hilltop is confirmed.'],[9,'Now the valley is confirmed too.']]}],
+[0,'Trend: HH/HL and LH/LL','Climbing stairs: each step is higher, and when you rest you do not fall to the old step. Going down is the opposite.',
+'Uptrend: higher highs (HH) and higher lows (HL). Downtrend: lower highs (LH) and lower lows (LL). Mixed swings mean no clear trend.',
+'Trading with the trend means the bigger push is behind you. Trading against it means every pause can hurt you.',
+['Uptrend: look for buys near a new higher low.','Downtrend: look for sells near a new lower high.','No pattern: treat it as a range or wait.'],
+'Highs at 25,036, then 25,052, then 25,070, with lows at 25,020 and 25,036: that is an uptrend.','Buying at the higher high because it looks strong. The calmer place is the higher low.',
+{multi:[P('Uptrend',K(10,'22 34 28 22 36 50 44 38 54 68'),[{m:5,y:52,at:7,t:'HH'},{m:7,y:36,at:9,t:'HL',dn:1},{m:9,y:70,at:10,t:'HH'}]),P('Downtrend',K(90,'78 66 72 78 64 50 56 62 46 32'),[{m:5,y:48,at:7,t:'LL',dn:1,c:D},{m:7,y:64,at:9,t:'LH',c:D},{m:9,y:30,at:10,t:'LL',dn:1,c:D}])],c:[[0,'Same market, two directions.'],[7,'A new higher high on one side, a new lower low on the other.'],[10,'The staircase is clear.']]}],
+[0,'BOS and CHoCH','You are winning tug of war and pull the rope past your last mark: that is BOS. Then one day the other team drags you back past your safe mark: that is CHoCH.',
+'Break of Structure (BOS): price closes beyond the last swing in the trend’s direction. Change of Character (CHoCH): the first close beyond a swing against the trend.',
+'BOS says the trend is still working. CHoCH warns that the trend may be ending. It is a warning, not proof.',
+['After a BOS, wait for a pullback and trade with the trend.','After a CHoCH, stop trading the old direction.','Use candle closes, not wicks, and keep that rule every time.'],
+'Price closes at 25,062, above the old high of 25,050: BOS. Later it closes at 25,046, below the higher low of 25,052: CHoCH.','Calling every small break a CHoCH. Use the swing that made the last high, not a tiny wiggle.',
+{k:K(20,'34 48 40 32 48 62 72 62 54 64 68 58 46 38 44 34'),a:[{l:50,a:1,b:5,at:6,t:'BOS',c:U},{l:52,a:8,b:12,at:13,t:'CHoCH',c:D,u:1}],c:[[0,'Price is making its first stairs up.'],[6,'It closes above the old high. BOS: the trend continues.'],[9,'It rests and makes a higher low.'],[13,'It closes below that higher low. CHoCH: be careful.']]}],
+[0,'Trend day and range day','A trend day is a train: it keeps going one way. A range day is a ball bouncing between the floor and the ceiling.',
+'On a trend day price leaves the opening area and rarely returns. On a range day it keeps turning back from the same top and bottom.',
+'The same trade can win on one kind of day and fail on the other. Breakouts suit trains. Edge reversals suit bouncing balls.',
+['Trend signs: strong volume, price staying on one side of VWAP, most big stocks moving together.','Range signs: VWAP is flat and price crosses it again and again.','In the middle of a range, do nothing.'],
+'Price turns down near 25,077 twice and up near 25,025 twice. Until it closes outside, it is a range.','Selling a trend day again and again because it has “gone up too much”.',
+{multi:[P('Trend day',K(10,'20 30 26 38 48 44 56 66 62 76 72 86'),[]),P('Range day',K(50,'66 74 62 44 30 28 44 62 74 60 42 28'),[{l:77,a:0,at:3,t:'Ceiling',c:D},{l:25,a:0,at:6,t:'Floor',c:U,u:1}])],c:[[0,'Watch the two kinds of day.'],[6,'The train keeps climbing. The ball has touched both sides.'],[12,'Different day, different plan.']]}],
+[0,'Premium and discount','If mangoes usually sell between ₹10 and ₹90, then ₹80 is expensive and ₹20 is cheap. The middle is ₹50.',
+'Take the swing low and swing high of the current range. Above the 50% line is premium (expensive). Below it is discount (cheap).',
+'It stops you from buying late. In discount your stop is nearer and your target is farther.',
+['Uptrend: prefer buys in discount.','Downtrend: prefer sells in premium.','At 50%, neither side has an advantage.'],
+'Range 25,012 to 25,090. The middle is 25,051. A buy at 25,030 is in discount.','Buying only because it is cheap. Cheap can get cheaper in a downtrend, so trend comes first.',
+{k:K(14,'28 44 40 58 74 88 76 66 52 38 30 44 60 72'),a:[{z:[0,13,51,90],at:8,t:'Premium: expensive',c:D,r:1},{z:[0,13,12,51],at:8,t:'Discount: cheap',c:U,u:1,r:1},{m:10,y:28,at:12,t:'Buy area',c:U,dn:1}],c:[[0,'Price climbs from the low to the high.'],[8,'Cut the climb in half: top is expensive, bottom is cheap.'],[12,'Price rests in the cheap half, then buyers return.']]}],
+[0,'Multi-timeframe alignment','To visit a friend you first see the city map, then the street, then the door. Do not search for the door on the city map.',
+'Use the 1-hour chart for direction, the 15-minute chart for the zone, and the 3 or 5-minute chart for the entry.',
+'A small-chart signal is stronger when the big chart agrees. Without it, you may be fighting a much bigger wave.',
+['1H: up, down or sideways?','15m: which zone is price returning to?','5m: has it turned inside that zone?','If they disagree, wait.'],
+'1H is making higher lows. 15m falls back to a support zone. 5m closes above its last lower high. All three agree on up.','Switching between charts until one of them agrees with what you want.',
+{multi:[P('1H: direction',K(15,'30 45 38 52 66 58 74 68'),[]),P('15m: zone',K(82,'72 76 62 66 52 46 40 42'),[{z:[0,7,34,44],at:6,t:'Zone',c:U,u:1}]),P('5m: entry',K(56,'50 40 32 40 28 36 50 62'),[{l:42,a:3,b:6,at:7,t:'Turn'}])],c:[[0,'City map: the 1-hour trend is up.'],[6,'Street: price falls into the 15-minute zone.'],[7,'Door: the 5-minute chart turns up.']]}],
+[1,'Support, resistance, flip and retest','A ceiling stops your ball. Break through and climb upstairs, and that ceiling is now your floor.',
+'Support is an area where buyers stopped a fall. Resistance is where sellers stopped a rise. After a clean break, the level can change its job. The return to check it is the retest.',
+'Many traders watch the same level, so orders gather there. The retest gives a closer stop than chasing the break.',
+['Draw a thin zone, not a perfect line.','Wait for a candle to close beyond it.','Enter on the retest if price is pushed away again.'],
+'25,060 stops price twice. Price closes at 25,070, returns to touch 25,059, then rises.','Believing that more touches always make it stronger. Each touch also uses up the orders waiting there.',
+{k:K(30,'44 56 46 38 52 57 48 42 56 70 80 72 63_59 74 86'),a:[{l:60,a:0,at:3,t:''},{m:1,y:58,at:3,t:'Stopped',c:D},{m:5,y:59,at:7,t:'Stopped',c:D},{m:12,y:59,at:14,t:'Now a floor',c:U,dn:1}],c:[[0,'Price rises to the ceiling at 25,060.'],[3,'Sellers push it down.'],[7,'The same place stops it again.'],[10,'This time it closes above.'],[14,'It comes back, and the old ceiling holds as a floor.']]}],
+[1,'Yesterday’s high and low, opening range','Before a cricket match you check yesterday’s top score. Then the first few overs show how today’s pitch is playing.',
+'PDH and PDL are the previous day’s high and low. The opening range is the high and low of the first 15 minutes, 9:15 to 9:30.',
+'Almost everybody can see these lines, so many stops and orders sit around them. They are natural targets and turning areas.',
+['Draw PDH and PDL before 9:15.','Mark the opening range at 9:30.','Outside the range: look for direction. Inside: be patient.'],
+'The first three 5-minute candles make 25,044 to 25,058. A close at 25,062 breaks out, and PDH at 25,090 is the next target.','Buying a breakout when PDH is only a few points away. There is no room to win.',
+{k:K(50,'56 46 52 56 62 70 66 74 82 88 80 74'),a:[{l:90,a:0,at:0,t:'PDH',p:1,c:D},{l:14,a:0,at:0,t:'PDL',p:1,c:U,u:1},{z:[0,2,44,58],at:3,t:'First 15 min',u:1,q:1},{m:4,y:54,at:5,t:'Breakout',c:U,dn:1}],c:[[0,'Yesterday’s lines are ready before the bell.'],[3,'The first 15 minutes make a box.'],[5,'A candle closes above the box.'],[10,'Price reaches yesterday’s high and pauses.']]}],
+[1,'Liquidity: BSL, SSL and equal highs/lows','Children hide sweets in the same obvious place. Everyone knows where to look.',
+'Liquidity means waiting orders. Sellers put stops above highs, called buy-side liquidity (BSL). Buyers put stops below lows, called sell-side liquidity (SSL). Two equal highs or lows make the hiding place very obvious.',
+'Large orders need many people on the other side. Areas full of stops offer that, so price often visits them.',
+['Mark equal highs and lows, PDH and PDL.','Use them as targets.','Do not put your own stop exactly there. Give it some room.'],
+'Two highs at 25,070 and two lows at 25,030. Stops likely sit just outside both lines.','Thinking price must go there. We guess where stops are; the chart does not show them.',
+{k:K(40,'56 68 52 32 48 68 54 32 46 52'),a:[{l:70,a:1,at:6,t:'Equal highs',p:1},{l:30,a:3,at:8,t:'Equal lows',p:1,u:1,r:1},{z:[0,9,73,88],at:7,t:'Buy stops: BSL',c:D},{z:[0,9,12,27],at:9,t:'Sell stops: SSL',c:U,u:1}],c:[[0,'Price makes a high, then a low.'],[6,'A second high at the same price.'],[8,'A second low at the same price.'],[9,'Stops are probably waiting outside both lines.']]}],
+[1,'Sweep or real breakout','Sweep: a boy runs through the school gate, grabs a sweet and runs back in. Breakout: he goes out and walks home.',
+'A sweep crosses a level, triggers stops and closes back inside. A breakout closes outside and stays there.',
+'It decides direction. After a sweep the move may go the opposite way. After a real break it may continue.',
+['Look at the close, not the poke.','Sweep: long wick, back inside quickly.','Breakout: strong body, good volume, retest holds.','Unsure? Wait one more candle.'],
+'The level is 25,060. One candle pokes 25,074 but closes at 25,057: sweep. Another closes at 25,070, and the retest holds at 25,061: breakout.','Trading the reversal while price is still outside the line.',
+{multi:[P('Sweep',K(35,'48 56 46 52 57^74 46 36 28'),[{l:60,a:0,at:2,t:'Level'},{m:4,y:74,at:5,t:'Poke, back in',c:D}]),P('Real breakout',K(35,'48 56 46 54 70 64_61 76 86'),[{l:60,a:0,at:2,t:'Level'},{m:4,y:72,at:5,t:'Close outside',c:U},{m:5,y:61,at:7,t:'Holds',c:U,dn:1}])],c:[[0,'Same start, two endings.'],[5,'One closes back inside. One closes outside.'],[8,'The close told the story.']]}],
+[2,'Displacement','Someone strolling to the shop is normal. If the whole class suddenly runs, something happened.',
+'Displacement is a sudden, strong move: large bodies, small wicks, one direction. It should stand out clearly from the candles before it.',
+'It shows urgency. It usually creates the FVG and gives the order block its meaning. Weak moves leave weak zones.',
+['Compare with the last 10 candles. A starting rule: body at least twice the average.','Check that it broke a swing.','Do not chase it. Wait for the pullback.'],
+'Candles have been moving 1 to 5 points. Then two candles travel 22 and 16 points on heavy volume.','Buying at the end of the big candle, where your stop is farthest away.',
+{k:K(46,'50 46 49 45 48 50 72 88 84 90'),v:[3,2,3,2,3,3,9,10,5,5],a:[{z:[6,7,48,90],at:8,t:'Displacement',c:U,q:1}],c:[[0,'Small, sleepy candles.'],[7,'Suddenly a big green candle.'],[8,'And another, with tall volume bars. That is urgency.']]}],
+[2,'Fair Value Gap (FVG)','You ran down the road so fast that you dropped your water bottle. You may walk back for it before going on.',
+'An FVG needs three candles. In a rise, the high of candle 1 is below the low of candle 3. The empty space between them is the gap.',
+'Price moved too quickly for normal two-way trading there. It often returns to part of the gap, which can offer an entry.',
+['Use gaps made by displacement in the trend’s direction.','Wait for price to return and react.','If a candle closes fully through the gap, drop the idea.'],
+'Candle 1 high is 25,038 and candle 3 low is 25,056. The gap is 18 points. Price returns to 25,048 and turns up.','Trading every gap. There are dozens each day, and some are never filled.',
+{k:K(30,'34 32 36 62 70_56 76 72 62 50 58 70 84'),a:[{x:[2,31,'1'],at:3,u:1},{x:[3,31,'2'],at:4,u:1},{x:[4,31,'3'],at:5,u:1},{z:[2,11,38,56],at:5,t:'FVG',r:1,u:1},{m:8,y:48,at:10,t:'Returns',dn:1,c:U}],c:[[0,'Quiet candles.'],[4,'Candle 2 jumps.'],[5,'Candles 1 and 3 do not touch. The space between is the FVG.'],[9,'Price walks back into the gap.'],[12,'Then it continues up.']]}],
+[2,'Order block','Before a rocket flies there is a small push down on the launch pad. That pad is the order block.',
+'A bullish order block is the last red candle before a strong rise that breaks a swing high. A bearish one is the last green candle before a strong fall.',
+'Traders read it as the area where large buying began. If price returns, unfinished orders may react there.',
+['Check three things: displacement, a BOS and a zone not used before.','Mark the candle from high to low.','Stop goes beyond the far side.'],
+'The last red candle covers 25,032 to 25,046. Price then breaks the 25,062 high, returns to 25,042 and rises.','Calling any red candle an order block. No strong move and no break means no order block.',
+{k:K(52,'60 50 42 50 44 34 56 74 70 80 66 52 44 58 74'),a:[{l:62,a:0,b:7,at:8,t:'BOS',c:U},{z:[5,13,32,46],at:8,t:'Order block',u:1,q:1},{m:12,y:42,at:14,t:'Reacts',c:U,dn:1}],c:[[0,'Price drifts down.'],[6,'One last red candle.'],[8,'A strong rise breaks the old high, so we mark that red candle.'],[13,'Price returns to the zone.'],[15,'Buyers react.']]}],
+[3,'Relative volume','If 3 people clap, it is polite. If the whole stadium claps, something big happened.',
+'Relative volume compares now with normal. 2x means twice the usual volume for that time of day.',
+'A breakout with a crowd has more support. A breakout with few people can fall back easily.',
+['Compare 9:30 with other days at 9:30, because mornings are always busy.','Look for clearly higher volume on the break.','For the index, use futures volume.'],
+'Usual volume is 40,000 contracts. The breakout candle trades 1,00,000, so relative volume is 2.5x.','Thinking high volume means up. It only means many people traded.',
+{multi:[P('Few people: fails',K(40,'50 56 48 54 63 56 46'),[{l:60,a:0,at:2,t:'Level'}],{v:[4,4,3,3,2,4,5]}),P('Big crowd: continues',K(40,'50 56 48 54 70 78 86'),[{l:60,a:0,at:2,t:'Level'}],{v:[4,4,3,3,10,8,6]})],c:[[0,'Two breakouts of the same level.'],[5,'Look at the volume bar under the breakout candle.'],[7,'The quiet one fell back. The busy one continued.']]}],
+[3,'VWAP','Your class buys mangoes all day at different prices. VWAP is the average price paid, where bigger buyers count more.',
+'Volume Weighted Average Price = total money traded ÷ total quantity traded, starting fresh each day.',
+'Big funds often compare their buying with VWAP. Above it, today’s average buyer is in profit. Below it, the average buyer is losing.',
+['Price above a rising VWAP: prefer buys.','Price below a falling VWAP: prefer sells.','Flat VWAP crossed many times: range day.'],
+'10 mangoes at ₹50 and 30 at ₹60: (500 + 1,800) ÷ 40 = ₹57.50. It is nearer ₹60 because more were bought there.','Buying each touch. On a range day VWAP gives little support.',
+{k:K(40,'50 60 56 68 64 60 58_54 66 74 84 78 88'),v:[8,6,6,4,6,4,4,4,6,7,7,4,6],w:1,a:[{m:6,y:54,at:8,t:'Touches VWAP',c:U,dn:1}],c:[[0,'The blue line is the average price paid today.'],[7,'Price rests on the average.'],[9,'Buyers return and price moves away again.']]}],
+[3,'Volume profile: POC, VAH, VAL','Count how many children stand on each stair. The most crowded stair is the POC.',
+'The profile shows volume at each price, not each time. POC is the busiest price. The value area holds about 70% of volume; VAH is its top and VAL its bottom.',
+'Busy prices pull price back and slow it down. Thin prices are often crossed quickly.',
+['Range day: edges VAH and VAL are the interesting places, POC is the target.','Staying outside the value area can start a trend.','Mark yesterday’s three levels before the open.'],
+'POC is 25,054, VAH 25,063 and VAL 25,039. Price rises to 25,080, cannot stay, and returns to 25,054.','Entering at the POC itself. It is the middle of the crowd, where price wanders.',
+{k:K(30,'44 54 50 56 48 54 50 58 68 78 70 60 54'),f:[[30,1],[36,2],[42,4],[48,8],[54,10],[60,6],[66,3],[72,3],[78,2]],a:[{l:63,a:0,at:8,t:'VAH',p:1,r:1},{l:54,a:0,at:8,t:'POC',p:1,r:1,c:D},{l:39,a:0,at:8,t:'VAL',p:1,r:1,u:1}],pr:3.6,c:[[0,'The bars on the left count trading at each price.'],[8,'The longest bar is the POC.'],[10,'Price leaves the crowded area.'],[13,'It comes back to the busiest price.']]}],
+[3,'Absorption','Many boys push a door, but it does not move. Someone strong is holding it from the other side.',
+'Absorption is high volume with little price movement. Sellers sell heavily, but a patient buyer takes everything (or the reverse at a top).',
+'It hints that one side is spending its energy without result. If they get tired, price can turn.',
+['Look for it only at an important level.','Signs: tall volume, small bodies, repeated wicks.','Wait for price to leave in the new direction before entering.'],
+'Four candles trade double volume near 25,032 but all close around 25,040. Then price closes at 25,052.','Buying early. If the strong person leaves, the door flies open and price falls quickly.',
+{k:K(80,'70 60 48 40 38_32 40_32 39_31 41_32 52 64 76'),v:[4,4,5,5,10,11,12,9,6,7,6],a:[{z:[4,7,30,43],at:8,t:'Heavy volume, no fall',c:U,u:1,q:1}],c:[[0,'Price falls normally.'],[5,'Volume becomes tall, but price stops falling.'],[8,'Somebody is taking all the selling.'],[9,'Sellers get tired, and price turns up.']]}],
+[4,'Price with open interest','Open interest counts friendships, not handshakes. New friends joining makes it rise; friends leaving makes it fall.',
+'Open interest (OI) is the number of contracts still open. Compare it with price in futures to get four cases.',
+'It shows whether new traders are joining the move or old traders are only escaping.',
+['Long buildup: price up, OI up. New buying interest.','Short covering: price up, OI down. Sellers escaping.','Short buildup: price down, OI up. New selling interest.','Long unwinding: price down, OI down. Buyers leaving.'],
+'NIFTY futures rise 0.6% and OI rises 4%: long buildup. The same rise with OI down 4% is short covering, which may tire sooner.','Forgetting that every contract has one buyer and one seller. Buildup names are a reading of who was more eager.',
+{multi:[P('Long buildup',K(20,'30 40 36 50 62 74'),[],{v:[3,4,5,6,7,8],oi:1}),P('Short covering',K(20,'30 40 36 50 62 74'),[],{v:[8,7,6,5,4,3],oi:1}),P('Short buildup',K(80,'70 60 64 50 38 26'),[],{v:[3,4,5,6,7,8],oi:1}),P('Long unwinding',K(80,'70 60 64 50 38 26'),[],{v:[8,7,6,5,4,3],oi:1})],c:[[0,'Candles are price. Blue bars are open interest.'],[6,'Same price move, different meaning, because OI is different.']]}],
+[4,'Call and put OI walls','Imagine two teams of guards. Call sellers guard the roof. Put sellers guard the floor.',
+'The strike with the largest call OI is often read as resistance. The largest put OI is often read as support. PCR = total put OI ÷ total call OI.',
+'Option sellers lose if price runs through their strike, so walls can slow price. If guards run away, the move can speed up.',
+['Note the biggest call and put strikes each morning.','Watch changes: is the wall growing or shrinking?','Use walls as targets and warnings, not as entry signals.'],
+'Largest put OI is at 24,800 and largest call OI is at 25,200, so traders expect that range. PCR here is 245 ÷ 244, about 1.0.','Trusting walls blindly. They can move within minutes, most of all on expiry day.',
+{walls:[[25200,15,95],[25100,25,65],[25000,55,50],[24900,60,22],[24800,90,12]],n:5,c:[[0,'Open interest at each strike, in lakh.'],[5,'The biggest walls are 25,200 above and 24,800 below.']]}],
+[4,'India VIX and expiry day','VIX is the weather report. Low means calm sea; high means big waves. It does not say which way the boat will go.',
+'India VIX is the yearly movement that NIFTY option prices expect. Divide by 16 for a rough one-day move. On expiry day, option prices lose their remaining time value and react sharply near the strike.',
+'High VIX: wider stops, smaller quantity, costlier options. On expiry, an option can double or go to zero quickly.',
+['Check VIX before choosing stop and size.','After big news VIX often falls, so option buyers can lose even with the right direction.','New to this? Skip expiry afternoons.'],
+'NIFTY 25,000 with VIX 12: about 0.75%, or 189 points a day. With VIX 24: about 378 points. Roughly two days in three should stay inside.','Using the same stop and quantity every day, whatever the weather.',
+{multi:[P('VIX 12: calm',K(50,'54 50 46 52 57 53 48 54'),[{l:69,a:0,at:0,t:'+189 points'},{l:31,a:0,at:0,t:'−189 points',u:1}],{y:[8,92]}),P('VIX 24: big waves',K(50,'64 52 36 24 42 60 76 62'),[{l:87.8,a:0,at:0,t:'+378 points'},{l:12.2,a:0,at:0,t:'−378 points',u:1}],{y:[4,96]})],c:[[0,'The lines show the expected daily movement.'],[8,'Double the VIX, double the expected waves.']]}],
+[5,'Invalidation and stop loss','You say “it will not rain today”. The first raindrops prove you wrong, so you go inside. You do not argue with the rain.',
+'Invalidation is the price that proves your idea wrong. The stop loss order goes just beyond it.',
+'One loss stays small. Without a stop, one bad trade can eat a month of good ones.',
+['Find the invalidation first, then decide quantity.','Place it beyond the swing or sweep, with a little room.','Never move a stop farther away.'],
+'Price sweeps to 25,020 and you buy at 25,044. If it goes below 25,020 the idea is wrong, so the stop is 25,017. A tight stop at 25,036 gets hit for no good reason.','Choosing a stop by how much you wish to lose. Let the chart decide the stop and change your quantity.',
+{k:K(60,'50 40 30 22 34 44 38 32 44 58 72'),a:[{l:44,a:5,at:6,t:'Buy',p:1,c:M},{l:36,a:5,b:10,at:8,t:'Tight: hit',c:D,r:1,u:1},{l:17,a:3,at:6,t:'Good stop',p:1,c:U,u:1}],c:[[0,'Price falls and makes a low.'],[6,'You buy. Two possible stops are shown.'],[8,'A small dip hits the tight stop.'],[11,'The good stop survives, because the idea was never wrong.']]}],
+[5,'Reward to risk and position size','You bet 1 chocolate to win 2. Even if you lose more often than you win, you can still end with more chocolates.',
+'R is the amount you risk. A 1:2 trade can win 2R. Quantity = rupees you can lose ÷ stop distance.',
+'It controls survival. At 1:2 you need about 34 wins in 100 to break even, before costs. At 1:1 you need 50.',
+['Risk a small fixed part of capital, such as 0.5% to 1%.','Skip trades where the next obstacle is closer than your stop.','Wider stop means smaller quantity.'],
+'Capital ₹2,00,000 at 1% risk is ₹2,000. The stock’s stop is ₹8 away, so quantity is 2,000 ÷ 8 = 250 shares.','Raising quantity after a loss to win it back. That is how accounts disappear.',
+{k:K(52,'44 36 40 34 46 52 48 60 71'),a:[{z:[2,8,40,70],at:3,t:'Reward: 30 points (2R)',c:U},{z:[2,8,25,40],at:3,t:'Risk: 15 points (1R)',c:D,u:1}],c:[[0,'You wait for the entry.'],[3,'Buy at 25,040. Stop 25,025, target 25,070.'],[4,'Price goes against you a little. The plan does not change.'],[9,'Target reached: 2R.']]}],
+[5,'Daily loss limit','In a video game, three lives lost means game over. You play again tomorrow with a fresh mind.',
+'It is a fixed loss at which you stop for the day, such as 3R or 2% of capital.',
+'Losing makes people angry, and angry people take bad trades. The limit cuts that chain. Bigger losses also need much bigger recoveries: a 10% loss needs 11%, a 50% loss needs 100%.',
+['Write the number down before the open.','After it is hit, close the platform.','In your bots, code it as a kill switch.'],
+'Your limit is ₹6,000 and each loss is ₹2,000. After three losses you stop, however good the fourth trade looks.','Saying “just one more”. The rule is only useful on the day you hate it.',
+{bars:[['Loss 1',2,'−₹2,000'],['Loss 2',2,'−₹2,000'],['Loss 3',2,'−₹2,000, stop'],['Day with a limit',6,'−₹6,000'],['Day without one',18,'−₹18,000',1]],n:5,c:[[0,'Three normal losses.'],[4,'With the limit, the day ends here.'],[5,'Without it, nine angry losses are possible.']]}],
+[6,'Pre-market routine','You pack your school bag before the bus arrives, not while it is leaving.',
+'It is the same short checklist every morning: news, levels, OI, VIX and a written plan.',
+'When price moves quickly you already know what you want. Fewer surprises, fewer rushed trades.',
+['Write two plans: “if it goes up” and “if it goes down”.','Note event times such as RBI policy or results.','Keep it to one page.'],
+'“1H is up. If price sweeps PDL and turns, I buy. If it closes under PDL and stays, no buying today.”','Deciding the direction so firmly that you ignore what the open is showing.',
+{steps:[['8:45','Global markets, news, today’s events'],['8:55','Mark PDH, PDL and 1H trend'],['9:00','Pre-open: note the gap'],['9:05','Largest OI strikes and VIX'],['9:10','Write both plans and the loss limit'],['9:15','Market opens: watch'],['9:30','Opening range is ready']],n:7,c:[[0,'Start early and calmly.'],[7,'By 9:30 you have a map, not a guess.']]}],
+[6,'One complete setup with fixed rules','A recipe works because you add the same things in the same order. Skip the sugar and it is a different dish.',
+'A setup is a full recipe: trend, place, trigger, entry, stop, target and size. This one is sweep, CHoCH, FVG.',
+'Fixed rules can be tested, coded and improved. Feelings cannot.',
+['1H trend is up and price is in discount.','A 5m candle sweeps PDL and closes back above it.','A 5m close above the last lower high leaves an FVG.','Buy in the FVG, stop under the sweep, target PDH.','Skip it if reward is less than 2R.'],
+'Buy 25,050, stop 25,020, target 25,112. Risk is 30 points and reward is 62, so about 2.1R.','Taking it when only three of the five rules are present, because you are bored.',FULL],
+[6,'Bar replay practice','Cover the answer in your maths book, solve the sum, then uncover it. That is bar replay.',
+'Replay hides the future and shows old candles one by one, so you practise deciding without knowing the end.',
+'On a finished chart everything looks easy. Replay trains the hard part: the right edge.',
+['Choose a random day.','Mark levels, then move one candle at a time.','Say your decision aloud before the next candle.','Do 20 to 30 examples of one setup.'],
+'Price pokes below 25,030 and closes at 25,034. Pause here. Sweep or breakdown? Decide, then uncover.','Going back to change your answer after seeing what happened.',
+{k:K(66,'56 44 34 46 38 34_22 46 58 54 68 78'),a:[{l:30,a:2,at:3,t:'Old low',p:1,u:1,r:1},{z:[6,10,20,80],at:6,off:6.4,t:'What next?'},{m:5,y:22,at:8,t:'Sweep',dn:1,c:U}],c:[[0,'Move one candle at a time.'],[6,'Stop. Price dipped under the old low and closed above it. What is your decision?',5000],[8,'Uncover: it was a sweep.'],[11,'Now compare it with your answer.']]}],
+[6,'Backtest with costs','You sell lemonade for ₹100, but lemons, sugar and cups cost ₹50. Your real earning is ₹50.',
+'Run the same rules on past data and count every result. Then subtract brokerage, taxes and slippage.',
+'It shows whether the setup has an edge. Many ideas look good until costs are added.',
+['Use enough trades: 100 is a start, more is better.','Keep some data untouched for a final test.','Check average R, win rate and worst losing run.','Do not use information the bot could not have known then.'],
+'100 trades: 40 wins × 2R = 80R, 60 losses = 60R, so +20R. Costs of 0.1R per trade take 10R. Real result: +10R.','Changing rules until the past looks perfect. That fits old noise, not the future.',
+{bars:[['40 wins × 2R',80,'+80R',2],['60 losses × 1R',60,'−60R'],['Costs, 100 × 0.1R',10,'−10R'],['What remains',10,'+10R',2]],n:4,c:[[0,'Count the wins.'],[2,'Then the losses.'],[3,'Then the costs.'],[4,'Half of the profit went to costs.']]}],
+[6,'Paper trading and journal','A pilot flies the simulator first and writes a report after each flight.',
+'Paper trading runs your rules in the live market without real money. A journal records what you planned, what you did and why.',
+'It shows two different problems: a weak setup, or a good setup that you do not follow.',
+['Record a screenshot before and after.','Mark each trade “followed rules: yes or no”.','Every weekend, find your one most repeated mistake.'],
+'If rule-following trades make +8R and the others lose 11R, your problem is discipline, not the setup.','Trusting perfect paper fills. Real orders can be filled at a worse price.',
+{steps:[['Setup','Sweep, CHoCH, FVG'],['Entry','25,050'],['Stop','25,020 (30 points)'],['Target','25,112 (62 points)'],['Result','+2.1R'],['Rules','Followed: yes'],['Lesson','Waiting for the CHoCH helped']],n:7,c:[[0,'One sample journal entry.'],[7,'It takes two minutes and teaches for years.']]}],
+[6,'Small live size, then review','You learn swimming at the shallow end. The deep end comes after you can float.',
+'Start with the smallest real quantity. Increase only when the results and your discipline are both good.',
+'Real money brings fear and greed that paper trading cannot teach. A small size makes those lessons cheap.',
+['Finish about 30 live trades at each size.','Go up only if rules were followed and results fit the backtest.','Go down one step after a bad run beyond your tested worst.'],
+'If your full risk is ₹2,000 a trade, begin with ₹500, then ₹1,000, then ₹2,000.','Doubling size after three wins. Three wins is luck’s favourite trick.',
+{bars:[['First 30 trades',25,'₹500 risk',2],['Next 30 trades',50,'₹1,000 risk',2],['After that',100,'₹2,000 risk',2]],n:3,c:[[0,'Shallow end first.'],[2,'A little deeper when you are steady.'],[3,'Full size only after proof.']]}]
+];
+const fmt=y=>(25000+Math.round(y)).toLocaleString('en-IN');
+const T=(x,y,t,c=I,an='start',w=9999)=>{const len=t.length*6.9;if(an=='middle')x=Math.max(len/2+2,Math.min(w-len/2-2,x));if(an=='start')x=Math.max(2,Math.min(x,w-len-2));return`<text x="${x}" y="${y}" fill="${c}" text-anchor="${an}">${t}</text>`};
+// draw one candle panel in a w×h area; p = number of candles revealed (may be fractional)
+function panel(s,w,h,p){
+ const n=s.k.length,e=n-1+(s.pr||0),vh=s.v?h*.2:0,top=s.t?26:6,ys=s.k.flatMap(k=>[k.h,k.l]).concat(s.a.flatMap(a=>a.z?[a.z[2],a.z[3]]:a.l!=null?[a.l]:[]));
+ let lo=s.y?s.y[0]:Math.min(...ys),hi=s.y?s.y[1]:Math.max(...ys);const H=h-vh-top-44;
+ const Y=v=>top+22+(hi-v)/(hi-lo)*H,cw=w/(e+1+(s.pad?2:.6)),X=i=>(i+(s.pad?1.2:.8))*cw,bw=Math.min(cw*.62,46);let o='';
+ if(s.t)o+=T(2,15,s.t);
+ if(s.f){const rh=Math.abs(Y(0)-Y(6))-2;for(const[y,q]of s.f)o+=`<rect x="0" y="${Y(y)-rh/2}" width="${q/10*w*.38*Math.min(1,p/8)}" height="${rh}" fill="${q==10?D:M}" opacity=".22"/>`}
+ const vis=a=>p>=a.at&&(a.off==null||p<a.off);
+ for(const a of s.a)if(vis(a)&&a.z){const[x0,x1,y0,y1]=a.z,c=a.c||M,x=X(x0)-cw/2,W=(x1-x0+1)*cw;o+=`<rect x="${x}" y="${Y(y1)}" width="${W}" height="${Y(y0)-Y(y1)}" fill="${c}" fill-opacity=".17" stroke="${c}" stroke-opacity=".6"/>`}
+ for(const a of s.a)if(vis(a)&&a.l!=null){const b=a.b??e;o+=`<line x1="${X(a.a)-cw/2}" x2="${X(b)+cw/2}" y1="${Y(a.l)}" y2="${Y(a.l)}" stroke="${a.c||M}" stroke-width="2" stroke-dasharray="6 4"/>`}
+ let pv=0,vv=0,wp='';const mv=s.v?Math.max(...s.v):1;
+ s.k.forEach((k,i)=>{const f=Math.min(1,p-i);if(f<=0)return;const c=k.o+(k.c-k.o)*f,hh=f<1?Math.max(k.o,c,k.o+(k.h-k.o)*Math.min(1,f*1.6)):k.h,ll=f<1?Math.min(k.o,c,k.o+(k.l-k.o)*Math.min(1,f*1.6)):k.l,col=k.c>=k.o?U:D;
+  o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(hh)}" y2="${Y(ll)}" stroke="${col}" stroke-width="2"/><rect x="${X(i)-bw/2}" y="${Y(Math.max(k.o,c))}" width="${bw}" height="${Math.max(2,Math.abs(Y(k.o)-Y(c)))}" rx="2" fill="${col}"/>`;
+  if(s.v){const q=s.v[i]/mv*(vh-16)*f;o+=`<rect x="${X(i)-bw/2}" y="${h-q}" width="${bw}" height="${q}" fill="${s.oi?M:col}" opacity="${s.oi?.9:.5}"/>`}
+  if(s.w){const t=(k.h+k.l+k.c)/3;pv+=t*s.v[i];vv+=s.v[i];if(f==1)wp+=`${wp?'L':'M'}${X(i)} ${Y(pv/vv)}`;}});
+ if(s.v)o+=T(2,h-vh+4,s.oi?'OI':'Volume','var(--dim)');
+ if(wp){o+=`<path d="${wp}" fill="none" stroke="${M}" stroke-width="3"/>`;if(p>=2)o+=T(X(Math.min(n,Math.floor(p))-1)+bw/2,Y(pv/vv)+20,'VWAP',M,'end')}
+ for(const a of s.a)if(vis(a)){const c=a.c||M;
+  if(a.l!=null){const b=a.b??e,t=a.t+(a.p?' '+fmt(a.l):'');o+=T(a.r?X(b)+cw/2:X(a.a)-cw/2,Y(a.l)+(a.u?16:-6),t,c,a.r?'end':'start',w)}
+  if(a.z){const[x0,x1,y0,y1]=a.z;o+=T(a.r?X(x1)+cw/2-6:X(x0)-cw/2+6,a.q?(a.u?Y(y0)+16:Y(y1)-7):a.u?Y(y0)-7:Y(y1)+17,a.t,c,a.r?'end':'start',w)}
+  if(a.m!=null)o+=`<circle cx="${X(a.m)}" cy="${Y(a.y)}" r="5" fill="${c}"/>`+T(X(a.m),Y(a.y)+(a.dn?20:-10),a.t,c,'middle',w);
+  if(a.x)o+=s.pad?`<line x1="${X(0)}" x2="${X(0)+bw/2+10}" y1="${Y(a.x[1])}" y2="${Y(a.x[1])}" stroke="${M}" stroke-width="2"/>`+T(X(0)+bw/2+14,Y(a.x[1])+5,a.x[2]+' '+fmt(a.x[1]),I):T(X(a.x[0]),Y(a.x[1])+18,a.x[2],I,'middle',w)}
+ return o}
+function render(s,w,p){let h,o='';
+ if(s.k){h=Math.max(300,Math.min(420,w*.68));o=panel(s,w,h,p)}
+ else if(s.multi){const m=s.multi,q=m.length,co=q==4?2:w<460?1:q,g=20,pw=(w-g*(co-1))/co,ph=q==4?210:q==3&&co==3?270:co==1?(q==3?190:240):310;h=Math.ceil(q/co)*(ph+12);
+  m.forEach((x,i)=>{o+=`<g transform="translate(${i%co*(pw+g)} ${Math.floor(i/co)*(ph+12)})">${panel(x,pw,ph,x.k.length==1?p:Math.min(x.k.length,p))}</g>`})}
+ else if(s.walls){const r=46;h=r*5+34;const mid=w/2;o+=T(mid-34,16,'Put OI: floor',U,'end')+T(mid+34,16,'Call OI: roof',D);
+  s.walls.forEach(([k,a,b],i)=>{const f=Math.max(0,Math.min(1,p-i)),y=30+i*r,W=(mid-66)/100;o+=T(mid,y+22,k.toLocaleString('en-IN'),I,'middle')+`<rect x="${mid-32-a*W*f}" y="${y}" width="${a*W*f}" height="32" rx="4" fill="${U}"/><rect x="${mid+32}" y="${y}" width="${b*W*f}" height="32" rx="4" fill="${D}"/>`;if(f==1)o+=T(mid-38-a*W,y+22,''+a,I,'end')+T(mid+38+b*W,y+22,''+b,I)})}
+ else if(s.bars){const r=62,mx=Math.max(...s.bars.map(b=>b[1]));h=r*s.bars.length;s.bars.forEach(([t,v,l,k],i)=>{const f=Math.max(0,Math.min(1,p-i)),y=i*r,W=v/mx*(w-8)*f;if(!f)return;o+=T(0,y+16,t)+T(w,y+16,l,k==2?U:D,'end')+`<rect x="0" y="${y+24}" width="${W}" height="24" rx="5" fill="${k==2?U:D}"/>`})}
+ else{const r=48;h=r*s.steps.length;s.steps.forEach(([a,b],i)=>{const f=Math.max(0,Math.min(1,p-i));if(!f)return;const y=i*r;if(i)o+=`<line x1="9" x2="9" y1="${y-26}" y2="${y+12}" stroke="${M}" stroke-width="3"/>`;o+=`<g opacity="${f}"><circle cx="9" cy="${y+18}" r="8" fill="${M}"/>${T(28,y+23,a,M)}${T(86,y+23,b)}</g>`})}
+ return[h,o]}
+const N=s=>s.n||(s.k?s.k.length:Math.max(...s.multi.map(m=>m.k.length)));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const box=(id,name)=>`<div class="ch" id="${id}"><svg role="img" aria-label="Animated chart: ${name}"></svg><p class="cap"></p><div class="ctl"><button id="${id}-b">Play</button><input type="range" id="${id}-r" min="0" step="0.05" aria-label="Move through the chart: ${name}"></div></div>`;
+function mount(id,s){const el=document.getElementById(id),sv=el.querySelector('svg'),cp=el.querySelector('.cap'),b=el.querySelector('button'),r=el.querySelector('input'),n=N(s);let p=n,on=0,last=0,hold=0,cur=-1,done=0;r.max=n;
+ const cap=()=>{let j=0;s.c.forEach((c,i)=>{if(p>=c[0])j=i});return j};
+ const draw=()=>{const w=el.clientWidth;if(!w)return;const[h,o]=render(s,w,p);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.style.height=h+'px';sv.innerHTML=o;const j=cap();if(j!=cur){cur=j;cp.textContent=s.c[j][1]}r.value=p};
+ const stop=()=>{on=0;b.textContent=p>=n?'Play again':'Play'};
+ const tick=t=>{if(!on)return;const d=Math.min(60,t-last);last=t;if(hold>0)hold-=d;else{const was=cap();p=Math.min(n,p+d/(s.k||s.multi?420:700));const j=cap();if(j!=was){p=Math.max(s.c[j][0],p);hold=s.c[j][2]||1500}draw();if(p>=n)return stop()}requestAnimationFrame(tick)};
+ const go=()=>{if(p>=n)p=0;on=1;hold=600;last=performance.now();b.textContent='Pause';draw();requestAnimationFrame(tick)};
+ b.onclick=()=>{done=1;on?stop():go()};r.oninput=()=>{done=1;on=0;p=+r.value;draw();stop()};
+ const ro=new ResizeObserver(draw);ro.observe(el);draw();stop();
+ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!done&&!calm){done=1;go()}}else if(on)stop()},{threshold:.55});io.observe(sv);}
+document.getElementById('hero').innerHTML=box('c0','one complete trade');
+document.getElementById('nav').innerHTML=S.map((s,i)=>`<a href="#stage-${i+1}">${s[0]}</a>`).join('');
+document.getElementById('main').innerHTML=S.map((s,i)=>`<section id="stage-${i+1}"><div class="band st"><div class="in"><h2>Stage ${i+1}: ${s[0]}</h2><p>${s[1]}</p></div></div>`+L.map((l,j)=>l[0]!=i?'':`<article class="band ls" id="lesson-${j+1}"><div class="in"><h3>${j+1}. ${l[1]}</h3><p class="story">${l[2]}</p><div class="g">${box('c'+(j+1),l[1])}<dl><div><dt>What it is</dt><dd>${l[3]}</dd></div><div><dt>What impact it makes</dt><dd>${l[4]}</dd></div><div><dt>How to use it</dt><dd><ul>${l[5].map(x=>`<li>${x}</li>`).join('')}</ul></dd></div><div><dt>Example</dt><dd>${l[6]}</dd></div><div><dt>Common mistake</dt><dd>${l[7]}</dd></div></dl></div></div></article>`).join('')+'</section>').join('');
+mount('c0',FULL);L.forEach((l,j)=>mount('c'+(j+1),l[8]));
+}
+</script></body></html>
